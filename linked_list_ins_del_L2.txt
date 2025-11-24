@@ -1,0 +1,98 @@
+// Online Java Compiler
+// Use this editor to write, compile and run your Java code online
+
+class Main {
+    public static void main(String[] args) {
+        // System.out.println("Try programiz.pro");
+        Node n2 = new Node(5,null);
+        Node n1 = new Node(10,n2);
+        n1 = insert_begin(n1,20);
+        n1 = insert_last(n1,150);
+        print_node(n1);
+        System.out.println();
+        // n1 = insert_position(n1,200,4);
+        // print_node(n1);
+        n1 = insert_before_value(n1,250,150);
+        print_node(n1);
+    }
+    public static class Node{
+        int data;
+        Node next;
+        Node(int data1,Node next1){
+            this.data = data1;
+            this.next = next1;
+        }
+    }
+    public static void print_node(Node head){
+        Node temp = head;
+        while(temp != null){
+            System.out.print(temp.data +" ");
+            temp = temp.next;
+        }
+    }
+    public static Node insert_begin(Node head,int val){
+        Node temp = new Node(val,head);
+        return temp;
+    }
+    public static Node insert_last(Node head,int val){
+        if(head == null){
+            return new Node(val,null);
+        }
+        Node temp = head;
+        while(temp.next != null){
+            // Node newnode = new Node(val,next);
+            temp = temp.next;
+        }
+        Node newnode = new Node(val,null);
+        temp.next = newnode;
+        return head;
+    }
+    public static Node insert_position(Node head, int val,int pos){
+        if(head == null){
+            if(pos==1){
+                return new Node(val,null);
+            }
+            else{
+                return head;
+            }
+        }
+        if(pos==1){
+            Node newnode= new Node(val,head);
+            return newnode;
+        }
+        Node temp = head;
+        int cnt = 0;
+        while(temp!=null){
+            cnt++;
+            if(cnt == pos - 1){
+                Node newnode = new Node(val,temp.next);
+                temp.next = newnode;
+                break;
+            }
+            temp = temp.next;
+            
+        }
+        return head;
+    }
+    public static Node insert_before_value(Node head, int val, int value){
+        if(head == null){
+            // if(value == )
+            return null;
+        }
+        if(head.data == value){
+            return new Node(val,head);
+            
+        }
+        Node temp = head;
+        while(temp.next != null){
+            if(temp.next.data == value){
+                Node newnode= new Node(val,temp.next);
+                temp.next = newnode;
+                break;
+            }
+            temp  = temp.next;
+            
+        }
+        return head;
+    }
+}
